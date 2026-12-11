@@ -23,20 +23,19 @@ use **Criar cópia** e edite a cópia.
 
 ## Requisitos
 
-- Stage Tour para Windows (testado na build Unity 6000.3.19f1).
-- [BepInEx 6 IL2CPP, build 793](https://builds.bepinex.dev/projects/bepinex_be/793/BepInEx-Unity.IL2CPP-win-x64-6.0.0-be.793%2Bdbc82f0.zip)
-  (já incluído no pacote `-with-BepInEx`).
+Stage Tour para Windows (testado na build Unity 6000.3.19f1). O zip já inclui
+o carregador de mods [BepInEx 6 IL2CPP](https://github.com/BepInEx/BepInEx)
+(build 793). Não precisa instalar mais nada.
 
 ## Instalação
 
-**Opção A, sem BepInEx instalado:** baixe `STRemapEnableMod-v1.0.0-with-BepInEx.zip`
-e extraia na pasta do jogo (onde fica o `StageTour.exe`).
+1. Baixe `STRemapEnableMod-v1.0.0.zip` na página de Releases.
+2. Extraia tudo na pasta do jogo, onde fica o `StageTour.exe`.
+3. Abra o jogo. Na primeira vez ele demora um ou dois minutos a mais, enquanto
+   o BepInEx prepara os arquivos dele. É normal.
 
-**Opção B, já com BepInEx 6 IL2CPP:** baixe `STRemapEnableMod-v1.0.0.zip` e
-extraia na pasta do jogo.
-
-Na primeira vez que o jogo abrir com o BepInEx, ele demora um ou dois minutos a
-mais para gerar arquivos. É normal.
+Se você já usa BepInEx 6 IL2CPP, pode copiar só a pasta
+`BepInEx\plugins\STRemapEnableMod`.
 
 ## Como usar
 
@@ -65,7 +64,7 @@ assemblies de interop que o BepInEx gera em `BepInEx\interop`, e eles não podem
 ser distribuídos.
 
 ```powershell
-.\build.ps1 -GameDir "C:\caminho\para\Stage Tour"           # gera dist\*.zip
+.\build.ps1 -GameDir "C:\caminho\para\Stage Tour"           # gera dist\STRemapEnableMod-v<versão>.zip
 .\build.ps1 -GameDir "C:\caminho\para\Stage Tour" -Install  # e instala no jogo
 ```
 
@@ -82,6 +81,11 @@ Ou só o DLL: `dotnet build src -c Release -p:GameDir="C:\caminho\para\Stage Tou
   capturadas em `DeleteControlScheme` e `RenameControlScheme`.
 - `SchemeNamePatches`: devolve o nome do esquema quando não existe tradução para
   `Input.ControlScheme.<nome>`.
+
+## Licença
+
+MIT, veja `LICENSE`. O BepInEx incluído no zip tem licença própria (LGPL), veja
+`THIRD-PARTY-NOTICES.md`.
 
 ## Aviso
 
@@ -102,10 +106,9 @@ makes custom control schemes persist.
   the per-profile choice is remembered.
 - Shows the typed name instead of `Input.ControlScheme.<name>`.
 
-**Install:** extract `STRemapEnableMod-v1.0.0-with-BepInEx.zip` into the game
-folder (next to `StageTour.exe`). If you already have BepInEx 6 IL2CPP, use
-`STRemapEnableMod-v1.0.0.zip` instead. The first launch with BepInEx takes a
-minute or two longer.
+**Install:** extract `STRemapEnableMod-v1.0.0.zip` into the game folder (next to
+`StageTour.exe`). BepInEx 6 IL2CPP is bundled. The first launch takes a minute
+or two longer while BepInEx sets itself up.
 
 **Use:** title screen → Control Configuration → pick your device → Change Control
 Scheme → choose a built-in scheme → Create Copy → rebind actions. In game, press
@@ -114,4 +117,5 @@ Start → Controls/Device and select your scheme.
 **Build:** `.\build.ps1 -GameDir "C:\path\to\Stage Tour"` (needs the .NET SDK and
 the game with BepInEx 6 IL2CPP launched once, for the interop assemblies).
 
-Fan project, not affiliated with RedOctane Games.
+MIT licensed; bundled BepInEx keeps its own licenses (see
+`THIRD-PARTY-NOTICES.md`). Fan project, not affiliated with RedOctane Games.

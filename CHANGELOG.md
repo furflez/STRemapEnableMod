@@ -4,6 +4,10 @@
 
 Primeira versão / First release.
 
+- Um único zip com o BepInEx 6 IL2CPP (build 793) embutido: é só extrair na
+  pasta do jogo.
+  Single zip with BepInEx 6 IL2CPP (build 793) bundled: just extract it into the
+  game folder.
 - Ativa o botão escondido **Configuração de controle** na tela inicial, que abre o
   menu de mapeamento que já existe no jogo.
   Enables the hidden **Control Configuration** button on the title screen, which
